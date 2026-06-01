@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>♡</text></svg>">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Privacy & SEO -->
+  <meta name="robots" content="noindex, nofollow">
+
+  <!-- Open Graph -->
+  <meta property="og:type"        content="website">
+  <meta property="og:site_name"   content="Sophia ♡ Teejay">
+  <meta property="og:title"       content="Our Story — Sophia ♡ Teejay">
+  <meta property="og:description" content="Where it all began — the moment everything changed.">
+  <meta property="og:url"         content="https://yourdomain.com/our-story.html">
+  <meta property="og:image"       content="IMG_0608.JPG">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card"        content="summary_large_image">
+  <meta name="twitter:title"       content="Our Story — Sophia ♡ Teejay">
+  <meta name="twitter:description" content="Where it all began — the moment everything changed.">
+  <meta name="twitter:image"       content="IMG_0608.JPG">
+<title>Our Story — Sophia ♡ Teejay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Tenor+Sans&family=Playfair+Display:ital,wght@1,400;1,700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-dim: #8B6914;
+    --black: #080808;
+    --black-mid: #111111;
+    --black-soft: #1a1a1a;
+    --white: #F5F0E8;
+    --white-dim: rgba(245,240,232,0.6);
+    --white-faint: rgba(245,240,232,0.25);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Tenor Sans', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  .cursor {
+    width: 8px; height: 8px;
+    background: var(--gold);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9999;
+    transition: transform 0.1s ease;
+  }
+  .cursor-ring {
+    width: 32px; height: 32px;
+    border: 1px solid rgba(201,168,76,0.5);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9998;
+    transition: all 0.15s ease;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 28px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(to bottom, rgba(8,8,8,0.97) 0%, transparent 100%);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; font-weight: 300;
+    letter-spacing: 0.3em; color: var(--gold);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 22px; list-style: none; }
+  .nav-links a {
+    font-size: 9px; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--white-dim);
+    text-decoration: none; transition: color 0.3s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute;
+    bottom: -3px; left: 0;
+    width: 0; height: 1px;
+    background: var(--gold); transition: width 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-links a.active { color: var(--gold); }
+  .nav-links a.active::after { width: 100%; }
+
+  .hamburger {
+    display: none; flex-direction: column;
+    gap: 5px; cursor: none;
+    background: none; border: none;
+  }
+  .hamburger span { display: block; width: 24px; height: 1px; background: var(--gold); transition: all 0.3s; }
+  .mobile-nav {
+    display: none; position: fixed; inset: 0;
+    background: rgba(8,8,8,0.98); z-index: 99;
+    flex-direction: column; justify-content: center;
+    align-items: center; gap: 40px;
+  }
+  .mobile-nav.open { display: flex; }
+  .mobile-nav a {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px; font-weight: 300;
+    letter-spacing: 0.2em; color: var(--white);
+    text-decoration: none; transition: color 0.3s;
+  }
+  .mobile-nav a:hover { color: var(--gold); }
+
+  /* PAGE HERO */
+  .page-hero {
+    height: 55vh; min-height: 420px;
+    position: relative;
+    display: flex; align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 80px;
+    overflow: hidden;
+  }
+
+  .page-hero-bg {
+    position: absolute; inset: 0;
+    background-image: url('IMG_0608.JPG');
+    background-size: cover;
+    background-position: center 20%;
+    filter: brightness(0.2) saturate(0.6);
+    transform: scale(1.03);
+  }
+
+  .page-hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(8,8,8,1) 0%, rgba(8,8,8,0.4) 50%, rgba(8,8,8,0.7) 100%);
+  }
+
+  .page-hero-content {
+    position: relative; z-index: 2;
+    text-align: center;
+    animation: fadeUp 1.2s cubic-bezier(0.16,1,0.3,1) forwards;
+    opacity: 0;
+  }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+    from { opacity: 0; transform: translateY(24px); }
+  }
+
+  .page-eyebrow {
+    font-size: 9px; letter-spacing: 0.6em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 16px; display: block;
+  }
+
+  .page-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 8vw, 96px);
+    font-weight: 300; font-style: italic;
+    line-height: 1; color: var(--white);
+    margin-bottom: 20px;
+  }
+
+  .page-title-rule {
+    width: 80px; height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    margin: 0 auto;
+  }
+
+  /* MAIN CONTENT */
+  main { max-width: 860px; margin: 0 auto; padding: 0 40px 120px; }
+
+  /* CHAPTER INTRO */
+  .story-intro {
+    text-align: center;
+    padding: 80px 0 60px;
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+    margin-bottom: 80px;
+  }
+
+  .story-intro blockquote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(22px, 4vw, 36px);
+    font-weight: 300; font-style: italic;
+    line-height: 1.5; color: var(--white);
+    margin-bottom: 24px;
+  }
+
+  .story-intro blockquote::before { content: '\201C'; color: var(--gold); }
+  .story-intro blockquote::after  { content: '\201D'; color: var(--gold); }
+
+  .story-intro cite {
+    font-size: 10px; letter-spacing: 0.3em;
+    text-transform: uppercase; color: var(--gold-dim);
+    font-style: normal;
+  }
+
+  /* CHAPTER BLOCK */
+  .chapter {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 0 48px;
+    margin-bottom: 80px;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+  }
+  .chapter.visible { opacity: 1; transform: translateY(0); }
+
+  .chapter-aside {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 6px;
+  }
+
+  .chapter-year {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 11px; font-weight: 400;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    writing-mode: vertical-rl;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .chapter-line {
+    flex: 1;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--gold), rgba(201,168,76,0.1));
+    min-height: 60px;
+  }
+
+  .chapter-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    border: 1px solid var(--gold);
+    background: var(--black);
+    margin-top: 12px;
+    flex-shrink: 0;
+  }
+
+  .chapter-body {}
+
+  .chapter-tag {
+    font-size: 9px; letter-spacing: 0.5em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 12px; display: block;
+  }
+
+  .chapter-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(26px, 4vw, 40px);
+    font-weight: 300;
+    line-height: 1.2;
+    color: var(--white);
+    margin-bottom: 24px;
+  }
+
+  .chapter-text {
+    font-size: 13px;
+    line-height: 2.1;
+    color: var(--white-dim);
+    letter-spacing: 0.04em;
+    margin-bottom: 20px;
+  }
+
+  .chapter-text + .chapter-text { margin-top: -4px; }
+
+  .chapter-pull {
+    border-left: 2px solid var(--gold);
+    padding: 16px 0 16px 24px;
+    margin: 28px 0;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(18px, 3vw, 24px);
+    font-style: italic;
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1.5;
+  }
+
+  /* DIVIDER */
+  .story-divider {
+    display: flex; align-items: center;
+    gap: 20px; margin: 60px 0;
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .story-divider.visible { opacity: 1; transform: translateY(0); }
+  .story-divider::before, .story-divider::after {
+    content: ''; flex: 1; height: 1px;
+    background: linear-gradient(to right, transparent, rgba(201,168,76,0.3));
+  }
+  .story-divider::after {
+    background: linear-gradient(to left, transparent, rgba(201,168,76,0.3));
+  }
+  .story-divider span { color: var(--gold); font-size: 16px; flex-shrink: 0; }
+
+  /* CLOSING STATEMENT */
+  .closing {
+    text-align: center;
+    padding: 80px 0;
+    border-top: 1px solid rgba(201,168,76,0.1);
+    opacity: 0; transform: translateY(40px);
+    transition: opacity 1s ease, transform 1s ease;
+  }
+  .closing.visible { opacity: 1; transform: translateY(0); }
+
+  .closing-label {
+    font-size: 9px; letter-spacing: 0.5em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 32px; display: block;
+  }
+
+  .closing-statement {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 300;
+    line-height: 1.3; color: var(--white);
+    margin-bottom: 16px;
+  }
+
+  .closing-statement em { font-style: italic; color: var(--gold-light); }
+
+  .closing-sub {
+    font-size: 11px; letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--white-faint);
+    margin-top: 16px;
+  }
+
+  /* NAV BETWEEN PAGES */
+  .page-nav {
+    display: flex; justify-content: space-between;
+    align-items: center;
+    padding: 48px 0 0;
+    border-top: 1px solid rgba(201,168,76,0.1);
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .page-nav.visible { opacity: 1; transform: translateY(0); }
+
+  .page-nav a {
+    display: flex; align-items: center;
+    gap: 12px; text-decoration: none;
+    color: var(--white-dim);
+    font-size: 10px; letter-spacing: 0.3em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .page-nav a:hover { color: var(--gold); }
+  .page-nav .arrow { font-size: 18px; color: var(--gold); }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid rgba(201,168,76,0.1);
+    padding: 48px 60px;
+    display: flex; justify-content: space-between;
+    align-items: center; flex-wrap: wrap; gap: 20px;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px; font-weight: 300; color: var(--gold);
+  }
+  .footer-date {
+    font-size: 9px; letter-spacing: 0.3em;
+    text-transform: uppercase; color: var(--white-dim);
+    text-align: center;
+  }
+  .footer-copy {
+    font-size: 9px; letter-spacing: 0.2em;
+    color: rgba(245,240,232,0.2); text-align: right;
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 24px 24px; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    main { padding: 0 24px 80px; }
+    .chapter { grid-template-columns: 48px 1fr; gap: 0 24px; }
+    .chapter-year { font-size: 9px; }
+    footer { padding: 40px 24px; flex-direction: column; text-align: center; }
+    .footer-copy { text-align: center; }
+  }
+/* Page transition */
+.page-transition{position:fixed;inset:0;background:#080808;z-index:999999;pointer-events:none;opacity:0;transition:opacity 0.5s ease;}
+.page-transition.fade-in{opacity:1;}
+
+/* Scroll to top */
+#scrollTop{position:fixed;bottom:96px;right:32px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(201,168,76,0.4);background:rgba(8,8,8,0.9);color:#C9A84C;font-size:16px;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:8999;opacity:0;transform:translateY(10px);transition:all 0.3s ease;backdrop-filter:blur(8px);pointer-events:none;}
+#scrollTop.visible{opacity:1;transform:translateY(0);pointer-events:auto;}
+#scrollTop:hover{background:rgba(201,168,76,0.15);border-color:rgba(201,168,76,0.8);}
+
+</style>
+</head>
+<body>
+<!-- SPLASH SCREEN -->
+
+
+
+<div id="splashScreen" style="position:fixed;inset:0;z-index:99999;background:#080808;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;" onclick="enterSite()">
+  <div style="text-align:center;padding:40px;animation:splashPulse 2s ease-in-out infinite;">
+    <div style="font-family:'Cormorant Garamond',serif;font-size:clamp(11px,2vw,13px);letter-spacing:0.6em;text-transform:uppercase;color:rgba(201,168,76,0.6);margin-bottom:32px;">Chapter One</div>
+    <div style="font-family:'Cormorant Garamond',serif;font-size:clamp(56px,14vw,140px);font-weight:300;font-style:italic;color:#F5F0E8;line-height:0.9;margin-bottom:16px;">Our Story.</div>
+    <div style="font-family:'Cormorant Garamond',serif;font-size:clamp(13px,2vw,16px);font-weight:300;letter-spacing:0.3em;color:rgba(245,240,232,0.4);margin-bottom:40px;">Where it all began</div>
+    <div style="width:80px;height:1px;background:linear-gradient(to right,transparent,#C9A84C,transparent);margin:0 auto 40px;"></div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:12px;">
+      <div style="width:56px;height:56px;border-radius:50%;border:1px solid rgba(201,168,76,0.4);display:flex;align-items:center;justify-content:center;font-size:20px;color:#C9A84C;animation:splashRing 2s ease-in-out infinite;">✦</div>
+      <div style="font-size:10px;letter-spacing:0.4em;text-transform:uppercase;color:rgba(201,168,76,0.5);">Tap to enter</div>
+    </div>
+  </div>
+  <style>
+    @keyframes splashPulse{0%,100%{opacity:1}50%{opacity:0.85}}
+    @keyframes splashRing{0%,100%{transform:scale(1);border-color:rgba(201,168,76,0.4)}50%{transform:scale(1.08);border-color:rgba(201,168,76,0.8)}}
+  /* Page transition */
+.page-transition{position:fixed;inset:0;background:#080808;z-index:999999;pointer-events:none;opacity:0;transition:opacity 0.5s ease;}
+.page-transition.fade-in{opacity:1;}
+</style>
+</div>
+
+<script>
+function enterSite(){
+  var splash = document.getElementById('splashScreen');
+  var audio = document.getElementById('bgMusic');
+  if(audio){
+    audio.play().catch(function(){});
+    fadeInAudio(audio,0.5,2000);
+    sessionStorage.setItem('musicState','playing');
+  }
+  splash.style.transition = 'opacity 1s ease';
+  splash.style.opacity = '0';
+  setTimeout(function(){ splash.style.display = 'none'; }, 1000);
+  sessionStorage.setItem('splashSeen','yes');
+}
+
+window.addEventListener('load', function(){
+  if(sessionStorage.getItem('splashSeen') === 'yes'){
+    var splash = document.getElementById('splashScreen');
+    if(splash) splash.style.display = 'none';
+    var audio = document.getElementById('bgMusic');
+    var savedTime = parseFloat(sessionStorage.getItem('musicTime_ourstory') || '0');
+    var savedState = sessionStorage.getItem('musicState');
+    if(audio && savedState !== 'paused'){
+      audio.currentTime = savedTime;
+      audio.play().catch(function(){});
+    }
+  }
+});
+</script>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav>
+  <a href="index.html" class="nav-logo">S ♡ T</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="our-story.html" class="active">Our Story</a></li>
+    <li><a href="timeline.html">Timeline</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="games.html">Games</a></li>
+    <li><a href="reasons.html">Reasons I Love You</a></li>
+    <li><a href="letter.html">Love Letter</a></li>
+    <li><a href="promises.html">Promises</a></li>
+    <li><a href="playlist.html">Playlist</a></li>
+    <li><a href="always-us.html">Always Us</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-nav" id="mobileNav">
+  <a href="index.html" onclick="closeMobileNav()">Home</a>
+  <a href="our-story.html" onclick="closeMobileNav()">Our Story</a>
+  <a href="timeline.html" onclick="closeMobileNav()">Timeline</a>
+  <a href="gallery.html" onclick="closeMobileNav()">Gallery</a>
+  <a href="games.html" onclick="closeMobileNav()">Games</a>
+  <a href="reasons.html" onclick="closeMobileNav()">Reasons I Love You</a>
+  <a href="letter.html" onclick="closeMobileNav()">Love Letter</a>
+  <a href="promises.html" onclick="closeMobileNav()">Promises</a>
+  <a href="playlist.html" onclick="closeMobileNav()">Playlist</a>
+  <a href="always-us.html" onclick="closeMobileNav()">Always Us</a>
+</div>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-overlay"></div>
+  <div class="page-hero-content">
+    <span class="page-eyebrow">Chapter One</span>
+    <h1 class="page-title">Our Story</h1>
+    <div class="page-title-rule"></div>
+  </div>
+</section>
+
+<main>
+
+  <!-- INTRO QUOTE -->
+  <div class="story-intro">
+    <blockquote>
+      The right person finds you when you least expect it — and somehow, they feel like home from the very first moment.
+    </blockquote>
+    <cite>— Sophia &amp; Teejay, November 2023</cite>
+  </div>
+
+  <!-- CHAPTER 1: THE MEETING -->
+  <div class="chapter">
+    <div class="chapter-aside">
+      <span class="chapter-year">2023</span>
+      <div class="chapter-line"></div>
+      <div class="chapter-dot"></div>
+    </div>
+    <div class="chapter-body">
+      <span class="chapter-tag">How It Began</span>
+      <h2 class="chapter-heading">A Sick Day That Changed Everything</h2>
+      <p class="chapter-text">
+        It started with a mutual friend. A simple visit — she was sick, and he tagged along. 
+        No grand plan, no calculated move. Just an ordinary afternoon that turned into the beginning of something extraordinary.
+      </p>
+      <p class="chapter-text">
+        The moment he walked in and saw her, his first thought was quiet but certain — 
+        <em style="color: var(--gold-light); font-style: italic;">who is this girl?</em> 
+        Something about her was different. He just didn't know yet how different she would make everything.
+      </p>
+      <div class="chapter-pull">
+        He noticed her before he even knew her name. That's how it started.
+      </div>
+    </div>
+  </div>
+
+  <div class="story-divider"><span>✦</span></div>
+
+  <!-- CHAPTER 2: THE WAITING -->
+  <div class="chapter">
+    <div class="chapter-aside">
+      <span class="chapter-year">2023</span>
+      <div class="chapter-line"></div>
+      <div class="chapter-dot"></div>
+    </div>
+    <div class="chapter-body">
+      <span class="chapter-tag">The Wait</span>
+      <h2 class="chapter-heading">Liking Her in Silence</h2>
+      <p class="chapter-text">
+        There was only one problem — the friend who introduced them had feelings for her too. 
+        So Teejay did what most people wouldn't. He waited. He kept his feelings to himself out of loyalty, 
+        watching from a distance as she moved on from someone who never truly valued what was right in front of him.
+      </p>
+      <p class="chapter-text">
+        When it became clear that she had feelings for Teejay too, he did the right thing — 
+        he went to his friend first. He asked for permission. It was a moment of rare character, 
+        the kind that tells you everything about someone.
+      </p>
+      <div class="chapter-pull">
+        He chose loyalty before love. Not many men do that.
+      </div>
+      <p class="chapter-text">
+        Permission was given. And even though he later discovered his friend wasn't fully at peace with it, 
+        Teejay had done his part with integrity. The rest was between him and Sophia.
+      </p>
+    </div>
+  </div>
+
+  <div class="story-divider"><span>✦</span></div>
+
+  <!-- CHAPTER 3: THE SPARK -->
+  <div class="chapter">
+    <div class="chapter-aside">
+      <span class="chapter-year">2023</span>
+      <div class="chapter-line"></div>
+      <div class="chapter-dot"></div>
+    </div>
+    <div class="chapter-body">
+      <span class="chapter-tag">The Real Spark</span>
+      <h2 class="chapter-heading">A SIM Card and a Beginning</h2>
+      <p class="chapter-text">
+        She came to him to fix her SIM card. Something so small. So ordinary. 
+        But that visit opened something between them — conversation, laughter, presence. 
+        Then another visit. Then another. Slowly, naturally, something was building.
+      </p>
+      <p class="chapter-text">
+        He asked before November 1st. She didn't answer right away — she took her time, 
+        sat with it, thought about it the way she thinks about everything: carefully and honestly. 
+        Then she said yes. And on November 1st, 2023, it became real.
+      </p>
+      <div class="chapter-pull">
+        She was his first choice. He was her first everything.
+      </div>
+      <p class="chapter-text">
+        She had never had a boyfriend before him. He was the first person she trusted enough to let in — 
+        and that wasn't something Teejay took lightly. It made him want to be worth it.
+      </p>
+    </div>
+  </div>
+
+  <div class="story-divider"><span>✦</span></div>
+
+  <!-- CHAPTER 4: EARLY DAYS -->
+  <div class="chapter">
+    <div class="chapter-aside">
+      <span class="chapter-year">Early</span>
+      <div class="chapter-line"></div>
+      <div class="chapter-dot"></div>
+    </div>
+    <div class="chapter-body">
+      <span class="chapter-tag">The Early Days</span>
+      <h2 class="chapter-heading">Walks, Visits & Quiet Moments</h2>
+      <p class="chapter-text">
+        Their early days were simple — walks side by side, visits with no agenda, 
+        the occasional trip to the mall. Nothing extravagant. Just the two of them figuring each other out, 
+        comfortable in the ordinary.
+      </p>
+      <p class="chapter-text">
+        Sophia revealed herself slowly — and what Teejay found was something that genuinely surprised him. 
+        She was principled. Grounded. She didn't need to be everywhere or seen by everyone. 
+        She was quietly ambitious, driven by a standard most people don't hold themselves to — 
+        and without even trying, that pushed him to want more for himself too.
+      </p>
+      <div class="chapter-pull">
+        She never asked him to be better. She just was — and that was enough.
+      </div>
+    </div>
+  </div>
+
+  <div class="story-divider"><span>✦</span></div>
+
+  <!-- CHAPTER 5: THE ROUGH YEARS -->
+  <div class="chapter">
+    <div class="chapter-aside">
+      <span class="chapter-year">2024–25</span>
+      <div class="chapter-line"></div>
+      <div class="chapter-dot"></div>
+    </div>
+    <div class="chapter-body">
+      <span class="chapter-tag">The Hard Parts</span>
+      <h2 class="chapter-heading">Learning to Grow Together</h2>
+      <p class="chapter-text">
+        2024 brought the first real friction. Teejay was still the person he used to be in some ways — 
+        keeping a circle of female friends around that made Sophia uncomfortable. 
+        She never had to scream it. Her hurt was enough. He saw it, and he chose her over habits. 
+        That's not a small thing.
+      </p>
+      <p class="chapter-text">
+        2025 had its own challenges — they see the world differently sometimes, 
+        especially around the question of roles in a relationship. Two strong people with different views 
+        learning how to hold space for each other without losing themselves. 
+        They figured it out. Not perfectly — but honestly.
+      </p>
+      <div class="chapter-pull">
+        It takes a calm, deeply loving person to truly understand her. He's still learning. But he's not stopping.
+      </div>
+    </div>
+  </div>
+
+  <div class="story-divider"><span>✦</span></div>
+
+  <!-- CHAPTER 6: NOW -->
+  <div class="chapter">
+    <div class="chapter-aside">
+      <span class="chapter-year">2026</span>
+      <div class="chapter-line"></div>
+      <div class="chapter-dot"></div>
+    </div>
+    <div class="chapter-body">
+      <span class="chapter-tag">Right Now</span>
+      <h2 class="chapter-heading">The Distance Between Us Changes Nothing</h2>
+      <p class="chapter-text">
+        2026 has been the hardest year. The distance is real — and distance has a way of testing 
+        everything a relationship is made of. Some days it's heavy. Some days it's quiet in a way 
+        that hurts more than noise.
+      </p>
+      <p class="chapter-text">
+        But through all of it, one thing hasn't moved. She is still his girl. Still the person he 
+        sees when he thinks about his future. Still the one he's rooting for — and rooting toward.
+      </p>
+      <div class="chapter-pull">
+        "Even through the distance, Sophia is still my girl. Still my wife. I want it to be her. I hope it's her."
+      </div>
+      <p class="chapter-text">
+        That's not just love. That's a decision. Made every single day, across every mile between them.
+      </p>
+    </div>
+  </div>
+
+  <!-- CLOSING -->
+  <div class="closing">
+    <span class="closing-label">And So It Continues</span>
+    <p class="closing-statement">
+      This isn't just a story.<br>
+      It's a <em>choice</em> — made every day.
+    </p>
+    <p class="closing-sub">November 1, 2023 — Present</p>
+  </div>
+
+  <!-- PAGE NAV -->
+  <div class="page-nav">
+    <a href="index.html"><span class="arrow">←</span> Home</a>
+    <a href="timeline.html">Timeline <span class="arrow">→</span></a>
+  </div>
+
+</main>
+
+<footer>
+  <div class="footer-logo">Sophia ♡ Teejay</div>
+  <div class="footer-date">
+    Est. November 1, 2023<br>
+    <span style="color:rgba(201,168,76,0.4);">Built with love. Made to last.</span>
+  </div>
+  <div class="footer-copy">Our story.<br>Always.</div>
+</footer>
+
+<script>
+  // Cursor
+  const cursor = document.getElementById('cursor');
+  const ring   = document.getElementById('cursorRing');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove', e => {
+    mx=e.clientX; my=e.clientY;
+    cursor.style.left = mx-4+'px';
+    cursor.style.top  = my-4+'px';
+  });
+  function animRing(){
+    rx+=(mx-rx)*0.12; ry+=(my-ry)*0.12;
+    ring.style.left=rx-16+'px'; ring.style.top=ry-16+'px';
+    requestAnimationFrame(animRing);
+  }
+  animRing();
+  document.querySelectorAll('a,button').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{ cursor.style.transform='scale(2.5)'; ring.style.borderColor='rgba(201,168,76,0.8)'; });
+    el.addEventListener('mouseleave',()=>{ cursor.style.transform='scale(1)'; ring.style.borderColor='rgba(201,168,76,0.5)'; });
+  });
+
+  // Mobile nav
+  document.getElementById('hamburger').addEventListener('click',()=>{
+    document.getElementById('mobileNav').classList.toggle('open');
+  });
+  function closeMobileNav(){ document.getElementById('mobileNav').classList.remove('open'); }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+  },{ threshold: 0.12 });
+  document.querySelectorAll('.chapter,.story-divider,.closing,.page-nav').forEach(el=>observer.observe(el));
+</script>
+
+
+
+
+<!-- FLOATING MUSIC PLAYER -->
+<style>
+@keyframes mb1{from{height:4px}to{height:14px}}
+@keyframes mb2{from{height:8px}to{height:16px}}
+@keyframes mb3{from{height:6px}to{height:12px}}
+@keyframes mb4{from{height:10px}to{height:16px}}
+@keyframes mb5{from{height:4px}to{height:10px}}
+#musicBtn:hover{background:rgba(201,168,76,0.15)!important;border-color:rgba(201,168,76,0.8)!important;transform:scale(1.1);}
+#musicPlayer:hover #songInfo{opacity:1!important;transform:translateX(0)!important;pointer-events:auto!important;}
+.bars-paused div{animation-play-state:paused!important;}
+/* Page transition */
+.page-transition{position:fixed;inset:0;background:#080808;z-index:999999;pointer-events:none;opacity:0;transition:opacity 0.5s ease;}
+.page-transition.fade-in{opacity:1;}
+</style>
+
+<audio id="bgMusic" preload="auto">
+  <source src="Our_love_story_.m4a" type="audio/mp4">
+</audio>
+
+<div id="musicPlayer" style="position:fixed;bottom:32px;right:32px;z-index:9000;display:flex;align-items:center;gap:12px;">
+  <div id="songInfo" style="background:rgba(8,8,8,0.92);border:1px solid rgba(201,168,76,0.3);padding:10px 18px;display:flex;align-items:center;gap:10px;opacity:0;transform:translateX(10px);transition:all 0.4s ease;pointer-events:none;">
+    <div id="musicBars" style="display:flex;align-items:flex-end;gap:2px;height:16px;">
+      <div style="width:2px;background:#C9A84C;border-radius:2px;animation:mb1 0.8s ease-in-out infinite alternate;height:8px;"></div>
+      <div style="width:2px;background:#C9A84C;border-radius:2px;animation:mb2 0.6s ease-in-out infinite alternate;height:14px;"></div>
+      <div style="width:2px;background:#C9A84C;border-radius:2px;animation:mb3 0.9s ease-in-out infinite alternate;height:6px;"></div>
+      <div style="width:2px;background:#C9A84C;border-radius:2px;animation:mb4 0.7s ease-in-out infinite alternate;height:12px;"></div>
+      <div style="width:2px;background:#C9A84C;border-radius:2px;animation:mb5 1.0s ease-in-out infinite alternate;height:4px;"></div>
+    </div>
+    <div>
+      <div style="font-size:11px;letter-spacing:0.1em;color:#F5F0E8;white-space:nowrap;">Our Story</div>
+      <div style="font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:rgba(201,168,76,0.6);">S ♡ T</div>
+    </div>
+  </div>
+  <button id="musicBtn" onclick="toggleMusic()" style="width:48px;height:48px;border-radius:50%;border:1px solid rgba(201,168,76,0.4);background:rgba(8,8,8,0.9);color:#C9A84C;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.3s ease;backdrop-filter:blur(8px);">&#9834;</button>
+</div>
+
+<script>
+
+// Volume fade-in
+function fadeInAudio(audio, targetVol, duration){
+  var steps=30; var step=0; var interval=duration/steps;
+  var inc=targetVol/steps;
+  audio.volume=0;
+  var t=setInterval(function(){
+    step++;
+    audio.volume=Math.min(targetVol, step*inc);
+    if(step>=steps) clearInterval(t);
+  }, interval);
+}
+var audio = document.getElementById('bgMusic');
+var musicPlaying = false;
+var started = false;
+
+// Try autoplay on load
+window.addEventListener('load', function(){
+  var savedTime = parseFloat(sessionStorage.getItem('musicTime_ourstory') || '0');
+  var savedState = sessionStorage.getItem('musicState');
+  audio.currentTime = savedTime;
+  if(savedState !== 'paused'){
+    audio.play().then(function(){
+      musicPlaying = true;
+      started = true;
+      fadeInAudio(audio,0.5,2000);
+    }).catch(function(){
+      musicPlaying = false;
+    });
+  }
+});
+
+// Save time when leaving page
+window.addEventListener('beforeunload', function(){
+  sessionStorage.setItem('musicTime_ourstory', audio.currentTime);
+  sessionStorage.setItem('musicState', musicPlaying ? 'playing' : 'paused');
+});
+
+function toggleMusic(){
+  var btn = document.getElementById('musicBtn');
+  var bars = document.getElementById('musicBars');
+  if(musicPlaying){
+    audio.pause();
+    btn.style.opacity = '0.4';
+    bars.classList.add('bars-paused');
+    musicPlaying = false;
+    sessionStorage.setItem('musicState','paused');
+  } else {
+    audio.play();
+    btn.style.opacity = '1';
+    bars.classList.remove('bars-paused');
+    musicPlaying = true;
+    sessionStorage.setItem('musicState','playing');
+  }
+}
+
+// First tap anywhere starts music if autoplay was blocked
+document.addEventListener('click', function(){
+  if(!started && sessionStorage.getItem('musicState') !== 'paused'){
+    audio.play().then(function(){
+      musicPlaying = true;
+      started = true;
+      document.getElementById('musicBtn').style.opacity = '1';
+      document.getElementById('musicBars').classList.remove('bars-paused');
+    }).catch(function(){});
+  }
+}, {once: true});
+</script>
+
+<script>
+(function(){
+  var overlay=document.createElement('div');
+  overlay.className='page-transition fade-in';
+  document.body.appendChild(overlay);
+  setTimeout(function(){overlay.style.opacity='0';},50);
+  setTimeout(function(){if(overlay.parentNode)overlay.parentNode.removeChild(overlay);},600);
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a');
+    if(a&&a.href&&!a.href.startsWith('#')&&a.hostname===location.hostname){
+      e.preventDefault();
+      var href=a.href;
+      var out=document.createElement('div');
+      out.className='page-transition';
+      document.body.appendChild(out);
+      setTimeout(function(){out.style.opacity='1';},10);
+      setTimeout(function(){location.href=href;},520);
+    }
+  });
+})();
+</script>
+<button id="scrollTop" aria-label="Back to top">↑</button>
+<script>
+// Scroll to top
+var sBtn = document.getElementById('scrollTop');
+window.addEventListener('scroll', function(){
+  if(window.scrollY > 400){ sBtn.classList.add('visible'); }
+  else { sBtn.classList.remove('visible'); }
+});
+sBtn.addEventListener('click', function(){ window.scrollTo({top:0,behavior:'smooth'}); });
+</script>
+<script>
+// Footer live duration
+(function(){
+  var start = new Date('2023-11-01');
+  var now = new Date();
+  var months = (now.getFullYear()-start.getFullYear())*12+(now.getMonth()-start.getMonth());
+  var years = Math.floor(months/12);
+  var rem = months%12;
+  var dur = (years>0?years+' Year'+(years!==1?'s':'')+', ':'')+rem+' Month'+(rem!==1?'s':'');
+  var els = document.querySelectorAll('.footer-date');
+  els.forEach(function(el){
+    el.innerHTML = 'Est. November 1, 2023 &nbsp;·&nbsp; '+dur+'<br><span style="color:rgba(201,168,76,0.4);">Built with love. Made to last.</span>';
+  });
+})();
+</script>
+
+<script src="upgrades.js"></script>
+</body>
+</html>

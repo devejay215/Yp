@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>♡</text></svg>">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Privacy & SEO -->
+  <meta name="robots" content="noindex, nofollow">
+
+  <!-- Open Graph -->
+  <meta property="og:type"        content="website">
+  <meta property="og:site_name"   content="Sophia ♡ Teejay">
+  <meta property="og:title"       content="Promises — Sophia ♡ Teejay">
+  <meta property="og:description" content="What I choose, every single day. Without question.">
+  <meta property="og:url"         content="https://yourdomain.com/promises.html">
+  <meta property="og:image"       content="IMG_0608.JPG">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card"        content="summary_large_image">
+  <meta name="twitter:title"       content="Promises — Sophia ♡ Teejay">
+  <meta name="twitter:description" content="What I choose, every single day. Without question.">
+  <meta name="twitter:image"       content="IMG_0608.JPG">
+<title>Promises — Sophia ♡ Teejay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Tenor+Sans&family=Playfair+Display:ital,wght@1,400;1,700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-dim: #8B6914;
+    --black: #080808;
+    --black-soft: #1a1a1a;
+    --white: #F5F0E8;
+    --white-dim: rgba(245,240,232,0.6);
+    --white-faint: rgba(245,240,232,0.2);
+  }
+
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--black); color: var(--white);
+    font-family: 'Tenor Sans', sans-serif;
+    overflow-x: hidden; cursor: none;
+  }
+
+  .cursor { width:8px;height:8px;background:var(--gold);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transition:transform 0.1s ease; }
+  .cursor-ring { width:32px;height:32px;border:1px solid rgba(201,168,76,0.5);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;transition:all 0.15s ease; }
+
+  /* NAV */
+  nav { position:fixed;top:0;left:0;right:0;z-index:100;padding:28px 60px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(to bottom,rgba(8,8,8,0.97) 0%,transparent 100%); }
+  .nav-logo { font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300;letter-spacing:0.3em;color:var(--gold);text-decoration:none; }
+  .nav-links { display:flex;gap: 22px;list-style:none; }
+  .nav-links a { font-size: 9px;letter-spacing: 0.15em;text-transform:uppercase;color:var(--white-dim);text-decoration:none;transition:color 0.3s;position:relative; }
+  .nav-links a::after { content:'';position:absolute;bottom:-3px;left:0;width:0;height:1px;background:var(--gold);transition:width 0.3s; }
+  .nav-links a:hover,.nav-links a.active { color:var(--gold); }
+  .nav-links a:hover::after,.nav-links a.active::after { width:100%; }
+  .hamburger { display:none;flex-direction:column;gap:5px;cursor:none;background:none;border:none; }
+  .hamburger span { display:block;width:24px;height:1px;background:var(--gold); }
+  .mobile-nav { display:none;position:fixed;inset:0;background:rgba(8,8,8,0.98);z-index:99;flex-direction:column;justify-content:center;align-items:center;gap:40px; }
+  .mobile-nav.open { display:flex; }
+  .mobile-nav a { font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300;letter-spacing:0.2em;color:var(--white);text-decoration:none;transition:color 0.3s; }
+  .mobile-nav a:hover { color:var(--gold); }
+
+  /* HERO */
+  .page-hero {
+    height: 60vh; min-height: 460px;
+    position: relative; display: flex;
+    align-items: flex-end; justify-content: center;
+    padding-bottom: 80px; overflow: hidden;
+  }
+  .page-hero-bg {
+    position: absolute; inset: 0;
+    background-image: url('IMG_0608.JPG');
+    background-size: cover; background-position: center 30%;
+    filter: brightness(0.14) saturate(0.4);
+  }
+  .page-hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(8,8,8,1) 0%, rgba(8,8,8,0.2) 60%, rgba(8,8,8,0.7) 100%);
+  }
+  .page-hero-content {
+    position: relative; z-index: 2; text-align: center;
+    animation: fadeUp 1.2s cubic-bezier(0.16,1,0.3,1) forwards; opacity: 0;
+  }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+  .page-eyebrow { font-size:9px;letter-spacing:0.6em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;display:block; }
+  .page-title { font-family:'Cormorant Garamond',serif;font-size:clamp(48px,8vw,96px);font-weight:300;font-style:italic;line-height:1;color:var(--white);margin-bottom:20px; }
+  .page-title-rule { width:80px;height:1px;background:linear-gradient(to right,transparent,var(--gold),transparent);margin:0 auto; }
+
+  /* INTRO */
+  .page-intro {
+    text-align: center; padding: 80px 40px 20px;
+    max-width: 620px; margin: 0 auto;
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 1s ease, transform 1s ease;
+  }
+  .page-intro.visible { opacity: 1; transform: translateY(0); }
+  .page-intro p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(20px, 3vw, 30px);
+    font-weight: 300; font-style: italic;
+    line-height: 1.7; color: var(--white-dim);
+  }
+  .page-intro p em { color: var(--gold-light); font-style: normal; }
+
+  /* OPENING VOW */
+  .opening-vow {
+    text-align: center; padding: 60px 40px 80px;
+    max-width: 800px; margin: 0 auto;
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 1s ease, transform 1s ease;
+  }
+  .opening-vow.visible { opacity: 1; transform: translateY(0); }
+  .opening-vow-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(26px, 4.5vw, 52px);
+    font-weight: 300; line-height: 1.4; color: var(--white);
+  }
+  .opening-vow-text em { font-style: italic; color: var(--gold-light); }
+  .opening-vow-sub {
+    font-size: 9px; letter-spacing: 0.4em; text-transform: uppercase;
+    color: rgba(201,168,76,0.4); margin-top: 24px; display: block;
+  }
+
+  /* PROMISE CARDS */
+  .promises-wrap {
+    max-width: 980px; margin: 0 auto;
+    padding: 0 60px 60px;
+  }
+
+  .promise {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 0 36px;
+    padding: 56px 0;
+    border-bottom: 1px solid rgba(201,168,76,0.07);
+    opacity: 0; transform: translateY(40px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+    position: relative;
+  }
+  .promise::after {
+    content: '';
+    position: absolute; left: 0; bottom: 0;
+    width: 0; height: 1px;
+    background: linear-gradient(to right, var(--gold), transparent);
+    transition: width 0.8s ease;
+  }
+  .promise:hover::after { width: 100%; }
+  .promise.visible { opacity: 1; transform: translateY(0); }
+
+  .promise-icon {
+    padding-top: 6px;
+    display: flex; flex-direction: column; align-items: center; gap: 16px;
+  }
+  .promise-ring {
+    width: 36px; height: 36px; border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; color: var(--gold);
+    transition: all 0.4s ease; flex-shrink: 0;
+  }
+  .promise:hover .promise-ring {
+    border-color: var(--gold);
+    background: rgba(201,168,76,0.08);
+  }
+  .promise-vline {
+    flex: 1; width: 1px; min-height: 40px;
+    background: linear-gradient(to bottom, rgba(201,168,76,0.2), transparent);
+  }
+
+  .promise-body {}
+  .promise-tag {
+    font-size: 8px; letter-spacing: 0.45em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 12px; display: block;
+  }
+  .promise-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(22px, 3vw, 38px);
+    font-weight: 300; line-height: 1.2;
+    color: var(--white); margin-bottom: 16px;
+  }
+  .promise-text {
+    font-size: 13px; line-height: 2.1;
+    color: var(--white-dim); letter-spacing: 0.04em;
+    max-width: 600px;
+  }
+
+  /* NAMES SECTION — the pet names */
+  .names-section {
+    padding: 80px 60px;
+    text-align: center;
+    border-top: 1px solid rgba(201,168,76,0.08);
+    border-bottom: 1px solid rgba(201,168,76,0.08);
+    opacity: 0; transform: translateY(40px);
+    transition: opacity 1s ease, transform 1s ease;
+  }
+  .names-section.visible { opacity: 1; transform: translateY(0); }
+
+  .names-label {
+    font-size: 9px; letter-spacing: 0.5em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 48px; display: block;
+  }
+  .names-grid {
+    display: flex; flex-wrap: wrap;
+    justify-content: center; gap: 20px;
+    max-width: 860px; margin: 0 auto 48px;
+  }
+  .name-card {
+    padding: 20px 32px;
+    border: 1px solid rgba(201,168,76,0.2);
+    position: relative; overflow: hidden;
+    transition: all 0.4s ease; cursor: none;
+  }
+  .name-card::before {
+    content: ''; position: absolute; inset: 0;
+    background: rgba(201,168,76,0.05);
+    transform: scaleY(0); transform-origin: bottom;
+    transition: transform 0.4s ease;
+  }
+  .name-card:hover { border-color: var(--gold); }
+  .name-card:hover::before { transform: scaleY(1); }
+
+  .name-igbo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(18px, 3vw, 28px);
+    font-weight: 300; font-style: italic;
+    color: var(--gold-light); display: block; margin-bottom: 6px;
+    position: relative; z-index: 1;
+  }
+  .name-meaning {
+    font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--white-faint); position: relative; z-index: 1;
+  }
+
+  .names-closer {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(20px, 3.5vw, 36px);
+    font-weight: 300; font-style: italic;
+    color: var(--white); line-height: 1.5;
+    max-width: 700px; margin: 0 auto;
+  }
+  .names-closer em { color: var(--gold-light); font-style: normal; }
+
+  /* CLOSING PROMISE */
+  .closing-promise {
+    text-align: center; padding: 100px 40px 80px;
+    max-width: 800px; margin: 0 auto;
+    opacity: 0; transform: translateY(40px);
+    transition: opacity 1.2s ease, transform 1.2s ease;
+  }
+  .closing-promise.visible { opacity: 1; transform: translateY(0); }
+  .closing-label {
+    font-size: 9px; letter-spacing: 0.5em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 40px; display: block;
+  }
+  .closing-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(26px, 4.5vw, 52px);
+    font-weight: 300; line-height: 1.4; color: var(--white);
+  }
+  .closing-text em { font-style: italic; color: var(--gold-light); }
+  .closing-sub {
+    font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--white-faint); margin-top: 32px;
+  }
+
+  /* PAGE NAV */
+  .page-nav {
+    display:flex;justify-content:space-between;align-items:center;
+    padding:48px 60px;border-top:1px solid rgba(201,168,76,0.1);
+    opacity:0;transform:translateY(20px);
+    transition:opacity 0.8s ease,transform 0.8s ease;
+  }
+  .page-nav.visible { opacity:1;transform:translateY(0); }
+  .page-nav a { display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--white-dim);font-size:10px;letter-spacing:0.3em;text-transform:uppercase;transition:color 0.3s; }
+  .page-nav a:hover { color:var(--gold); }
+  .page-nav .arrow { font-size:18px;color:var(--gold); }
+
+  /* FOOTER */
+  footer { border-top:1px solid rgba(201,168,76,0.1);padding:48px 60px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px; }
+  .footer-logo { font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:300;color:var(--gold); }
+  .footer-date { font-size:9px;letter-spacing:0.3em;text-transform:uppercase;color:var(--white-dim);text-align:center; }
+  .footer-copy { font-size:9px;letter-spacing:0.2em;color:rgba(245,240,232,0.2);text-align:right; }
+
+  @media (max-width:768px) {
+    nav { padding:24px; }
+    .nav-links { display:none; }
+    .hamburger { display:flex; }
+    .promises-wrap { padding:0 24px 60px; }
+    .promise { grid-template-columns:44px 1fr;gap:0 20px;padding:40px 0; }
+    .names-section { padding:60px 24px; }
+    .page-nav { padding:48px 24px; }
+    footer { padding:40px 24px;flex-direction:column;text-align:center; }
+    .footer-copy { text-align:center; }
+  }
+/* Page transition */
+.page-transition{position:fixed;inset:0;background:#080808;z-index:999999;pointer-events:none;opacity:0;transition:opacity 0.5s ease;}
+.page-transition.fade-in{opacity:1;}
+
+/* Scroll to top */
+#scrollTop{position:fixed;bottom:96px;right:32px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(201,168,76,0.4);background:rgba(8,8,8,0.9);color:#C9A84C;font-size:16px;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:8999;opacity:0;transform:translateY(10px);transition:all 0.3s ease;backdrop-filter:blur(8px);pointer-events:none;}
+#scrollTop.visible{opacity:1;transform:translateY(0);pointer-events:auto;}
+#scrollTop:hover{background:rgba(201,168,76,0.15);border-color:rgba(201,168,76,0.8);}
+
+</style>
+</head>
+<body>
+<!-- SPLASH SCREEN -->
+
+
+
+<div id="splashScreen" style="position:fixed;inset:0;z-index:99999;background:#080808;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;" onclick="enterSite()">
+  <div style="text-align:center;padding:40px;animation:splashPulse 2s ease-in-out infinite;">
+    <div style="font-family:'Cormorant Garamond',serif;font-size:clamp(11px,2vw,13px);letter-spacing:0.6em;text-transform:uppercase;color:rgba(201,168,76,0.6);margin-bottom:32px;">From Teejay — To Sophia</div>
+    <div style="font-family:'Cormorant Garamond',serif;font-size:clamp(56px,14vw,140px);font-weight:300;font-style:italic;color:#F5F0E8;line-height:0.9;margin-bottom:16px;">Promises.</div>
+    <div style="font-family:'Cormorant Garamond',serif;font-size:clamp(13px,2vw,16px);font-weight:300;letter-spacing:0.3em;color:rgba(245,240,232,0.4);margin-bottom:40px;">What I choose, every day</div>
+    <div style="width:80px;height:1px;background:linear-gradient(to right,transparent,#C9A84C,transparent);margin:0 auto 40px;"></div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:12px;">
+      <div style="width:56px;height:56px;border-radius:50%;border:1px solid rgba(201,168,76,0.4);display:flex;align-items:center;justify-content:center;font-size:20px;color:#C9A84C;animation:splashRing 2s ease-in-out infinite;">∞</div>
+      <div style="font-size:10px;letter-spacing:0.4em;text-transform:uppercase;color:rgba(201,168,76,0.5);">Tap to enter</div>
+    </div>
+  </div>
+  <style>
+    @keyframes splashPulse{0%,100%{opacity:1}50%{opacity:0.85}}
+    @keyframes splashRing{0%,100%{transform:scale(1);border-color:rgba(201,168,76,0.4)}50%{transform:scale(1.08);border-color:rgba(201,168,76,0.8)}}
+  /* Page transition */
+.page-transition{position:fixed;inset:0;background:#080808;z-index:999999;pointer-events:none;opacity:0;transition:opacity 0.5s ease;}
+.page-transition.fade-in{opacity:1;}
+</style>
+</div>
+
+<script>
+function enterSite(){
+  var splash = document.getElementById('splashScreen');
+  var audio = document.getElementById('bgMusic');
+  if(audio){
+    audio.play().catch(function(){});
+    fadeInAudio(audio,0.5,2000);
+    sessionStorage.setItem('musicState','playing');
+  }
+  splash.style.transition = 'opacity 1s ease';
+  splash.style.opacity = '0';
+  setTimeout(function(){ splash.style.display = 'none'; }, 1000);
+  sessionStorage.setItem('splashSeen','yes');
+}
+
+window.addEventListener('load', function(){
+  if(sessionStorage.getItem('splashSeen') === 'yes'){
+    var splash = document.getElementById('splashScreen');
+    if(splash) splash.style.display = 'none';
+    var audio = document.getElementById('bgMusic');
+    var savedTime = parseFloat(sessionStorage.getItem('musicTime_promises') || '0');
+    var savedState = sessionStorage.getItem('musicState');
+    if(audio && savedState !== 'paused'){
+      audio.currentTime = savedTime;
+      audio.play().catch(function(){});
+    }
+  }
+});
+</script>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav>
+  <a href="index.html" class="nav-logo">S ♡ T</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="our-story.html">Our Story</a></li>
+    <li><a href="timeline.html">Timeline</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="games.html">Games</a></li>
+    <li><a href="reasons.html">Reasons I Love You</a></li>
+    <li><a href="letter.html">Love Letter</a></li>
+    <li><a href="promises.html" class="active">Promises</a></li>
+    <li><a href="playlist.html">Playlist</a></li>
+    <li><a href="always-us.html">Always Us</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-nav" id="mobileNav">
+  <a href="index.html" onclick="closeMobileNav()">Home</a>
+  <a href="our-story.html" onclick="closeMobileNav()">Our Story</a>
+  <a href="timeline.html" onclick="closeMobileNav()">Timeline</a>
+  <a href="gallery.html" onclick="closeMobileNav()">Gallery</a>
+  <a href="games.html" onclick="closeMobileNav()">Games</a>
+  <a href="reasons.html" onclick="closeMobileNav()">Reasons I Love You</a>
+  <a href="letter.html" onclick="closeMobileNav()">Love Letter</a>
+  <a href="promises.html" onclick="closeMobileNav()">Promises</a>
+  <a href="playlist.html" onclick="closeMobileNav()">Playlist</a>
+  <a href="always-us.html" onclick="closeMobileNav()">Always Us</a>
+</div>
+
+<!-- HERO -->
+<section class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-overlay"></div>
+  <div class="page-hero-content">
+    <span class="page-eyebrow">From Teejay — To Sophia</span>
+    <h1 class="page-title">Promises</h1>
+    <div class="page-title-rule"></div>
+  </div>
+</section>
+
+<!-- INTRO -->
+<div class="page-intro">
+  <p>Not words said lightly. Not words said for the moment. <em>Words he means to keep.</em></p>
+</div>
+
+<!-- OPENING VOW -->
+<div class="opening-vow">
+  <p class="opening-vow-text">
+    I am ready to love you <em>till whenever.</em><br>
+    I don't think there will ever be a day<br>
+    I won't still love you.
+  </p>
+  <span class="opening-vow-sub">The only thing that scares me is you giving up on us.</span>
+</div>
+
+<!-- PROMISES -->
+<div class="promises-wrap">
+
+  <div class="promise">
+    <div class="promise-icon">
+      <div class="promise-ring">♡</div>
+      <div class="promise-vline"></div>
+    </div>
+    <div class="promise-body">
+      <span class="promise-tag">Promise One</span>
+      <h2 class="promise-title">To love you — fully, consistently, without condition.</h2>
+      <p class="promise-text">
+        Not the kind of love that shows up only when it's easy. 
+        The kind that stays when things are complicated, when the distance is heavy, 
+        when it would be simpler to let go. That's the love he's committing to. 
+        Every single day.
+      </p>
+    </div>
+  </div>
+
+  <div class="promise">
+    <div class="promise-icon">
+      <div class="promise-ring">✦</div>
+      <div class="promise-vline"></div>
+    </div>
+    <div class="promise-body">
+      <span class="promise-tag">Promise Two</span>
+      <h2 class="promise-title">To be your biggest cheerleader — no matter what.</h2>
+      <p class="promise-text">
+        Whatever she's chasing, whatever she's building, whatever she's afraid of — 
+        he will be in her corner. Loudly. Proudly. Not just when she's winning, 
+        but especially when she needs someone to believe in her before she believes in herself.
+      </p>
+    </div>
+  </div>
+
+  <div class="promise">
+    <div class="promise-icon">
+      <div class="promise-ring">◈</div>
+      <div class="promise-vline"></div>
+    </div>
+    <div class="promise-body">
+      <span class="promise-tag">Promise Three</span>
+      <h2 class="promise-title">To guide you — as a partner, never as a dictator.</h2>
+      <p class="promise-text">
+        As a boyfriend who is looking forward to being her husband someday — 
+        he will correct her when she's wrong. He will guide her so she doesn't 
+        make mistakes that could have been avoided. But always as a partner. 
+        Always with respect. Never with control. The goal is always her best — not his ego.
+      </p>
+    </div>
+  </div>
+
+  <div class="promise">
+    <div class="promise-icon">
+      <div class="promise-ring">◇</div>
+      <div class="promise-vline"></div>
+    </div>
+    <div class="promise-body">
+      <span class="promise-tag">Promise Four</span>
+      <h2 class="promise-title">To never make you question your worth.</h2>
+      <p class="promise-text">
+        She will never feel small in this relationship. She will never be made to 
+        feel like she's too much, or not enough, or lucky to be here. 
+        She is not lucky to be loved by him — he is lucky to love her. 
+        And she will always know that.
+      </p>
+    </div>
+  </div>
+
+  <div class="promise">
+    <div class="promise-icon">
+      <div class="promise-ring">∞</div>
+      <div class="promise-vline"></div>
+    </div>
+    <div class="promise-body">
+      <span class="promise-tag">Promise Five</span>
+      <h2 class="promise-title">To build something together that inspires people.</h2>
+      <p class="promise-text">
+        If they work hand in hand — really work, really commit, really choose each other — 
+        what they build will be the kind of relationship other people look at and feel something. 
+        Not envy. Inspiration. The kind that makes people believe love like this is real. 
+        Because it is.
+      </p>
+    </div>
+  </div>
+
+  <div class="promise">
+    <div class="promise-icon">
+      <div class="promise-ring">⬡</div>
+      <div class="promise-vline"></div>
+    </div>
+    <div class="promise-body">
+      <span class="promise-tag">Promise Six</span>
+      <h2 class="promise-title">To stick with you when things get hard.</h2>
+      <p class="promise-text">
+        When it gets difficult — and it will, because everything worth having gets difficult — 
+        he will not walk away. He will not give up on them when the chapter gets heavy. 
+        He will stay, and he will fight for this, until things get better. 
+        That is not a maybe. That is a promise.
+      </p>
+    </div>
+  </div>
+
+  <div class="promise">
+    <div class="promise-icon">
+      <div class="promise-ring">♛</div>
+      <div class="promise-vline"></div>
+    </div>
+    <div class="promise-body">
+      <span class="promise-tag">Promise Seven</span>
+      <h2 class="promise-title">To treat you like the princess you are.</h2>
+      <p class="promise-text">
+        Always. In the big moments and the quiet ones. In public and in private. 
+        She will be treated the way she deserves — with tenderness, with pride, 
+        with the full weight of how much she is loved.
+      </p>
+    </div>
+  </div>
+
+</div>
+
+<!-- PET NAMES SECTION -->
+<div class="names-section">
+  <span class="names-label">What He Calls Her — Because Words Are Never Enough</span>
+  <div class="names-grid">
+    <div class="name-card">
+      <span class="name-igbo">Achalugo</span>
+      <span class="name-meaning">Beautiful beyond compare</span>
+    </div>
+    <div class="name-card">
+      <span class="name-igbo">Omalicha</span>
+      <span class="name-meaning">The beautiful one</span>
+    </div>
+    <div class="name-card">
+      <span class="name-igbo">Ololufe mi</span>
+      <span class="name-meaning">My beloved</span>
+    </div>
+    <div class="name-card">
+      <span class="name-igbo">Ayọ̀ mi</span>
+      <span class="name-meaning">My joy</span>
+    </div>
+    <div class="name-card">
+      <span class="name-igbo">Adùn mi</span>
+      <span class="name-meaning">My sweetness</span>
+    </div>
+    <div class="name-card">
+      <span class="name-igbo">Fine girl, no pimple</span>
+      <span class="name-meaning">Effortlessly flawless</span>
+    </div>
+    <div class="name-card">
+      <span class="name-igbo">You sweet pass honey</span>
+      <span class="name-meaning">Sweeter than everything</span>
+    </div>
+    <div class="name-card">
+      <span class="name-igbo">You dey burst my head</span>
+      <span class="name-meaning">She does things to him he can't explain</span>
+    </div>
+    <div class="name-card">
+      <span class="name-igbo">Your beauty suppose pay tax</span>
+      <span class="name-meaning">Criminally gorgeous</span>
+    </div>
+  </div>
+  <p class="names-closer">
+    Ezigbo Achalugo — <em>the real one.</em><br>
+    That's who she is to him.
+  </p>
+</div>
+
+<!-- CLOSING -->
+<div class="closing-promise">
+  <span class="closing-label">Above All Else</span>
+  <p class="closing-text">
+    These are not just words.<br>
+    They are <em>decisions</em> —<br>
+    made today, and every day after.
+  </p>
+  <p class="closing-sub">— Teejay. November 1, 2023 — Always.</p>
+</div>
+
+<!-- PAGE NAV -->
+<div class="page-nav">
+  <a href="letter.html"><span class="arrow">←</span> Love Letter</a>
+  <a href="playlist.html">Playlist <span class="arrow">→</span></a>
+</div>
+
+<footer>
+  <div class="footer-logo">Sophia ♡ Teejay</div>
+  <div class="footer-date">
+    Est. November 1, 2023<br>
+    <span style="color:rgba(201,168,76,0.4);">Built with love. Made to last.</span>
+  </div>
+  <div class="footer-copy">Our story.<br>Always.</div>
+</footer>
+
+<script>
+  const cursor=document.getElementById('cursor'),ring=document.getElementById('cursorRing');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove',e=>{ mx=e.clientX;my=e.clientY;cursor.style.left=mx-4+'px';cursor.style.top=my-4+'px'; });
+  function animRing(){ rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;ring.style.left=rx-16+'px';ring.style.top=ry-16+'px';requestAnimationFrame(animRing); }
+  animRing();
+  document.querySelectorAll('a,button').forEach(el=>{ el.addEventListener('mouseenter',()=>{ cursor.style.transform='scale(2.5)';ring.style.borderColor='rgba(201,168,76,0.8)'; }); el.addEventListener('mouseleave',()=>{ cursor.style.transform='scale(1)';ring.style.borderColor='rgba(201,168,76,0.5)'; }); });
+
+  document.getElementById('hamburger').addEventListener('click',()=>{ document.getElementById('mobileNav').classList.toggle('open'); });
+  function closeMobileNav(){ document.getElementById('mobileNav').classList.remove('open'); }
+
+  const observer=new IntersectionObserver(entries=>{ entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); }); },{ threshold:0.1 });
+  document.querySelectorAll('.page-intro,.opening-vow,.promise,.names-section,.closing-promise,.page-nav').forEach(el=>observer.observe(el));
+</script>
+
+
+
+
+<!-- FLOATING MUSIC PLAYER -->
+<style>
+@keyframes mb1{from{height:4px}to{height:14px}}
+@keyframes mb2{from{height:8px}to{height:16px}}
+@keyframes mb3{from{height:6px}to{height:12px}}
+@keyframes mb4{from{height:10px}to{height:16px}}
+@keyframes mb5{from{height:4px}to{height:10px}}
+#musicBtn:hover{background:rgba(201,168,76,0.15)!important;border-color:rgba(201,168,76,0.8)!important;transform:scale(1.1);}
+#musicPlayer:hover #songInfo{opacity:1!important;transform:translateX(0)!important;pointer-events:auto!important;}
+.bars-paused div{animation-play-state:paused!important;}
+/* Page transition */
+.page-transition{position:fixed;inset:0;background:#080808;z-index:999999;pointer-events:none;opacity:0;transition:opacity 0.5s ease;}
+.page-transition.fade-in{opacity:1;}
+</style>
+
+<audio id="bgMusic" preload="auto">
+  <source src="Promises.m4a" type="audio/mp4">
+</audio>
+
+<div id="musicPlayer" style="position:fixed;bottom:32px;right:32px;z-index:9000;display:flex;align-items:center;gap:12px;">
+  <div id="songInfo" style="background:rgba(8,8,8,0.92);border:1px solid rgba(201,168,76,0.3);padding:10px 18px;display:flex;align-items:center;gap:10px;opacity:0;transform:translateX(10px);transition:all 0.4s ease;pointer-events:none;">
+    <div id="musicBars" style="display:flex;align-items:flex-end;gap:2px;height:16px;">
+      <div style="width:2px;background:#C9A84C;border-radius:2px;animation:mb1 0.8s ease-in-out infinite alternate;height:8px;"></div>
+      <div style="width:2px;background:#C9A84C;border-radius:2px;animation:mb2 0.6s ease-in-out infinite alternate;height:14px;"></div>
+      <div style="width:2px;background:#C9A84C;border-radius:2px;animation:mb3 0.9s ease-in-out infinite alternate;height:6px;"></div>
+      <div style="width:2px;background:#C9A84C;border-radius:2px;animation:mb4 0.7s ease-in-out infinite alternate;height:12px;"></div>
+      <div style="width:2px;background:#C9A84C;border-radius:2px;animation:mb5 1.0s ease-in-out infinite alternate;height:4px;"></div>
+    </div>
+    <div>
+      <div style="font-size:11px;letter-spacing:0.1em;color:#F5F0E8;white-space:nowrap;">Promises</div>
+      <div style="font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:rgba(201,168,76,0.6);">S ♡ T</div>
+    </div>
+  </div>
+  <button id="musicBtn" onclick="toggleMusic()" style="width:48px;height:48px;border-radius:50%;border:1px solid rgba(201,168,76,0.4);background:rgba(8,8,8,0.9);color:#C9A84C;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.3s ease;backdrop-filter:blur(8px);">&#9834;</button>
+</div>
+
+<script>
+
+// Volume fade-in
+function fadeInAudio(audio, targetVol, duration){
+  var steps=30; var step=0; var interval=duration/steps;
+  var inc=targetVol/steps;
+  audio.volume=0;
+  var t=setInterval(function(){
+    step++;
+    audio.volume=Math.min(targetVol, step*inc);
+    if(step>=steps) clearInterval(t);
+  }, interval);
+}
+var audio = document.getElementById('bgMusic');
+var musicPlaying = false;
+var started = false;
+
+// Try autoplay on load
+window.addEventListener('load', function(){
+  var savedTime = parseFloat(sessionStorage.getItem('musicTime_promises') || '0');
+  var savedState = sessionStorage.getItem('musicState');
+  audio.currentTime = savedTime;
+  if(savedState !== 'paused'){
+    audio.play().then(function(){
+      musicPlaying = true;
+      started = true;
+      fadeInAudio(audio,0.5,2000);
+    }).catch(function(){
+      musicPlaying = false;
+    });
+  }
+});
+
+// Save time when leaving page
+window.addEventListener('beforeunload', function(){
+  sessionStorage.setItem('musicTime_promises', audio.currentTime);
+  sessionStorage.setItem('musicState', musicPlaying ? 'playing' : 'paused');
+});
+
+function toggleMusic(){
+  var btn = document.getElementById('musicBtn');
+  var bars = document.getElementById('musicBars');
+  if(musicPlaying){
+    audio.pause();
+    btn.style.opacity = '0.4';
+    bars.classList.add('bars-paused');
+    musicPlaying = false;
+    sessionStorage.setItem('musicState','paused');
+  } else {
+    audio.play();
+    btn.style.opacity = '1';
+    bars.classList.remove('bars-paused');
+    musicPlaying = true;
+    sessionStorage.setItem('musicState','playing');
+  }
+}
+
+// First tap anywhere starts music if autoplay was blocked
+document.addEventListener('click', function(){
+  if(!started && sessionStorage.getItem('musicState') !== 'paused'){
+    audio.play().then(function(){
+      musicPlaying = true;
+      started = true;
+      document.getElementById('musicBtn').style.opacity = '1';
+      document.getElementById('musicBars').classList.remove('bars-paused');
+    }).catch(function(){});
+  }
+}, {once: true});
+</script>
+
+<script>
+(function(){
+  var overlay=document.createElement('div');
+  overlay.className='page-transition fade-in';
+  document.body.appendChild(overlay);
+  setTimeout(function(){overlay.style.opacity='0';},50);
+  setTimeout(function(){if(overlay.parentNode)overlay.parentNode.removeChild(overlay);},600);
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a');
+    if(a&&a.href&&!a.href.startsWith('#')&&a.hostname===location.hostname){
+      e.preventDefault();
+      var href=a.href;
+      var out=document.createElement('div');
+      out.className='page-transition';
+      document.body.appendChild(out);
+      setTimeout(function(){out.style.opacity='1';},10);
+      setTimeout(function(){location.href=href;},520);
+    }
+  });
+})();
+</script>
+<button id="scrollTop" aria-label="Back to top">↑</button>
+<script>
+// Scroll to top
+var sBtn = document.getElementById('scrollTop');
+window.addEventListener('scroll', function(){
+  if(window.scrollY > 400){ sBtn.classList.add('visible'); }
+  else { sBtn.classList.remove('visible'); }
+});
+sBtn.addEventListener('click', function(){ window.scrollTo({top:0,behavior:'smooth'}); });
+</script>
+<script>
+// Footer live duration
+(function(){
+  var start = new Date('2023-11-01');
+  var now = new Date();
+  var months = (now.getFullYear()-start.getFullYear())*12+(now.getMonth()-start.getMonth());
+  var years = Math.floor(months/12);
+  var rem = months%12;
+  var dur = (years>0?years+' Year'+(years!==1?'s':'')+', ':'')+rem+' Month'+(rem!==1?'s':'');
+  var els = document.querySelectorAll('.footer-date');
+  els.forEach(function(el){
+    el.innerHTML = 'Est. November 1, 2023 &nbsp;·&nbsp; '+dur+'<br><span style="color:rgba(201,168,76,0.4);">Built with love. Made to last.</span>';
+  });
+})();
+</script>
+
+<script src="upgrades.js"></script>
+</body>
+</html>

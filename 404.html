@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lost — Sophia ♡ Teejay</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>♡</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Tenor+Sans&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --black: #080808;
+    --white: #F5F0E8;
+    --white-dim: rgba(245,240,232,0.6);
+  }
+
+  html, body {
+    height: 100%;
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Tenor Sans', sans-serif;
+    overflow: hidden;
+    cursor: none;
+  }
+
+  .cursor {
+    width: 8px; height: 8px;
+    background: var(--gold); border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9999;
+    transition: transform 0.1s ease;
+  }
+  .cursor-ring {
+    width: 32px; height: 32px;
+    border: 1px solid rgba(201,168,76,0.5); border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9998;
+    transition: all 0.15s ease;
+  }
+
+  canvas {
+    position: fixed; inset: 0;
+    pointer-events: none; z-index: 0;
+  }
+
+  .content {
+    position: relative; z-index: 2;
+    height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center; padding: 40px 24px;
+  }
+
+  .eyebrow {
+    font-size: 9px; letter-spacing: 0.6em;
+    text-transform: uppercase; color: rgba(201,168,76,0.5);
+    margin-bottom: 28px;
+    animation: fadeUp 1s 0.2s both;
+  }
+
+  .four-o-four {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(100px, 22vw, 220px);
+    font-weight: 300; line-height: 0.85;
+    color: rgba(245,240,232,0.06);
+    letter-spacing: -0.02em;
+    position: absolute;
+    animation: fadeUp 1s 0s both;
+    user-select: none;
+  }
+
+  .heart-icon {
+    font-size: 48px; color: var(--gold);
+    animation: heartbeat 1.6s ease-in-out infinite, fadeUp 1s 0.4s both;
+    margin-bottom: 20px;
+    display: block;
+  }
+  @keyframes heartbeat {
+    0%,100% { transform: scale(1); }
+    50%      { transform: scale(1.15); }
+  }
+
+  .headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 300; font-style: italic;
+    color: var(--white); line-height: 1.2;
+    margin-bottom: 20px;
+    animation: fadeUp 1s 0.5s both;
+  }
+
+  .subline {
+    font-size: clamp(13px, 2vw, 16px);
+    color: var(--white-dim);
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    line-height: 1.7; max-width: 420px;
+    margin-bottom: 48px;
+    animation: fadeUp 1s 0.6s both;
+  }
+
+  .rule {
+    width: 60px; height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    margin: 0 auto 40px;
+    animation: fadeUp 1s 0.7s both;
+  }
+
+  .home-btn {
+    display: inline-block;
+    border: 1px solid rgba(201,168,76,0.45);
+    color: var(--gold);
+    font-family: 'Tenor Sans', sans-serif;
+    font-size: 9px; letter-spacing: 0.3em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 14px 36px;
+    transition: all 0.3s ease;
+    animation: fadeUp 1s 0.8s both;
+  }
+  .home-btn:hover {
+    background: rgba(201,168,76,0.1);
+    border-color: var(--gold);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: #080808; }
+  ::-webkit-scrollbar-thumb { background: linear-gradient(to bottom, #C9A84C, #8B6914); border-radius: 2px; }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<canvas id="bg404"></canvas>
+
+<div class="content">
+  <div class="four-o-four">404</div>
+  <div class="eyebrow">Page not found</div>
+  <span class="heart-icon">♡</span>
+  <h1 class="headline">Even when we're lost,<br>we find our way back.</h1>
+  <div class="rule"></div>
+  <p class="subline">This page doesn't exist — but everything that matters does. Let's get you back to our story.</p>
+  <a href="index.html" class="home-btn">Back to our story ↗</a>
+</div>
+
+<script>
+  // Cursor
+  var cursor = document.getElementById('cursor');
+  var ring   = document.getElementById('cursorRing');
+  var mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', function(e) {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx - 4 + 'px';
+    cursor.style.top  = my - 4 + 'px';
+  });
+  (function animRing() {
+    rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+    ring.style.left = rx - 16 + 'px';
+    ring.style.top  = ry - 16 + 'px';
+    requestAnimationFrame(animRing);
+  })();
+  document.querySelectorAll('a').forEach(function(el) {
+    el.addEventListener('mouseenter', function() { cursor.style.transform = 'scale(2.5)'; });
+    el.addEventListener('mouseleave', function() { cursor.style.transform = 'scale(1)'; });
+  });
+
+  // Drifting hearts background
+  var canvas = document.getElementById('bg404');
+  var ctx    = canvas.getContext('2d');
+  canvas.width  = window.innerWidth;
+  canvas.height = window.innerHeight;
+  window.addEventListener('resize', function() {
+    canvas.width  = window.innerWidth;
+    canvas.height = window.innerHeight;
+  });
+
+  var pts = [];
+  var SYMS = ['♡','·','✦'];
+  for (var i = 0; i < 40; i++) {
+    pts.push({
+      x:    Math.random() * canvas.width,
+      y:    Math.random() * canvas.height,
+      size: 8 + Math.random() * 16,
+      speed: 0.2 + Math.random() * 0.5,
+      drift: (Math.random() - 0.5) * 0.3,
+      opacity: 0.04 + Math.random() * 0.12,
+      sym:  SYMS[Math.floor(Math.random() * SYMS.length)],
+      wobble: Math.random() * Math.PI * 2,
+      wSpeed: 0.006 + Math.random() * 0.01
+    });
+  }
+
+  (function anim() {
+    requestAnimationFrame(anim);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    pts.forEach(function(p) {
+      p.wobble += p.wSpeed;
+      p.x += p.drift + Math.sin(p.wobble) * 0.25;
+      p.y -= p.speed;
+      if (p.y < -30) { p.y = canvas.height + 20; p.x = Math.random() * canvas.width; }
+      ctx.globalAlpha = p.opacity;
+      ctx.fillStyle = '#C9A84C';
+      ctx.font = p.size + 'px serif';
+      ctx.fillText(p.sym, p.x, p.y);
+    });
+  })();
+</script>
+
+</body>
+</html>
